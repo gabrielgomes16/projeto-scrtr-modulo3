@@ -18,10 +18,10 @@ Web:  UDP → T_RX → fila → servidor → HTTP → navegador (outro processo)
 
 Depois responda, comparando com a figura 2.4.1 e a tabela 3.5.2:
 - Quantas peças novas aparecem? R: 2
-- Que parcela nova entra no orçamento de 200 ms? R: tempo de polling + WebSocket fazem com o orçamento seja ultrapassado
+- Que parcela nova entra no orçamento de 200 ms? R: Sim, utilizar polling ou WebSocket não fazem o tempo ultrapassar 200ms
 - A arquitetura do TR continua valendo como está escrita? R: Não, ela teria que ser adapatada caso essa alternativa seja escolhida
 
-Escolha Qt+pyqtgraph, pois ela atente a todos os requisitos que o TR impõe. O web não é uma boa escolha, pois ele precisaria de 2 peças novas(HTTP e Servidor) que gastariam um tempo de polling de 2s e de latência com média de 5s, além do tempo de WebSocket, fazendo com o que o parcela nova de tempo ultrapasse o orçamento de 200ms. Dessa forma, o Qt+pyqtgraph:
+Escolha Qt+pyqtgraph, pois ela atente a todos os requisitos que o TR impõe. O web não é uma boa escolha, pois ele precisaria de 2 peças novas(Servidor e Navegador) que fariam ser necessário alterar toda a arquitetura do TR, o que faria com que a T_GUI deixaria de ser uma thread do processo Python, e o clique de comando teria que voltar pelo servidor até a T_CMD. Dessa forma, o Qt+pyqtgraph é a melhor escolha:
 
 - Velocidade real nos gráficos: O PyQtGraph consegue atualizar 10 gráficos em menos de 5 a 10 ms se você passar arrays NumPy pré-alocados (buffer circular), deixando folga dentro da janela de 30 ms. A medir na etapa 3 com time.perf_counter().
 
@@ -33,3 +33,33 @@ Escolha Qt+pyqtgraph, pois ela atente a todos os requisitos que o TR impõe. O w
 
  Quais threads podem mexer num widget? E qual thread executa o event loop (mainloop() / app.exec())?
  R: Apenas a thread principal (GUI thread) pode criar, modificar ou destruir um widget, e é exatamente essa mesma thread que executa o event loop (app.exec()).
+
+ Estrutura da Aplicação:
+  projeto-sctr-modulo3/
+  ├── CLAUDE.md, plano.md, etapaN.md, TR-03...
+  ├── config.json            ← req. 7.3 (entra quando o unifilar chegar)
+  ├── modulo3/               ← PROGRAMA 1: a IHM   →  python -m modulo3
+  │   ├── __main__.py           ponto de entrada
+  │   ├── recepcao.py           T_RX            (etapa 2)
+  │   └── ...                   um arquivo por bloco da fig. 3.1.1,
+  │                             criado só quando a etapa precisar
+  ├── simulador/             ← PROGRAMA 2: finge ser os outros módulos 
+  │   └── __main__.py        →  python -m simulador     (etapa 1)
+  └── experimentos/          ← scripts descartáveis: medir, testar bibliotecas
+
+Todo programa que for feito devo verificar se ele irá rodar na apresentação ou não
+Exemplo:
+┌────────────────────────────────────────────┬─────────────────────────────────┬───────────────┐
+│                Arquivo novo                │      Roda na apresentação?      │   Onde vai    │
+├────────────────────────────────────────────┼─────────────────────────────────┼───────────────┤
+│ T_RX, que recebe os pacotes                │ sim, faz parte da IHM           │ modulo3/      │
+├────────────────────────────────────────────┼─────────────────────────────────┼───────────────┤
+│ Simulador das MUs                          │ sim, faz o papel dos módulos    │ simulador/    │
+│                                            │ que faltarem                    │               │
+├────────────────────────────────────────────┼─────────────────────────────────┼───────────────┤
+│ Script que mede se o pyqtgraph redesenha   │ não, só responde uma dúvida     │ experimentos/ │
+│ 10 gráficos em 30 ms                       │                                 │               │
+├────────────────────────────────────────────┼─────────────────────────────────┼───────────────┤
+│ Script para testar o recvfrom sozinho      │ não                             │ experimentos/ │
+│ antes de integrar                          │                                 │               │
+└────────────────────────────────────────────┴─────────────────────────────────┴───────────────┘
