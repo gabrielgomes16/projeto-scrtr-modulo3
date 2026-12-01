@@ -1,4 +1,8 @@
 import json
+import time
+import queue
+import socket
+import threading
 
 CAMPOS_OBRIGATORIOS = {
         "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]
@@ -46,3 +50,18 @@ def validar(dados):
 
     # 8. (opcional por enquanto) tipos dos valores — lembre do estado = ERRO
     return pacote
+
+def laco_rx(sock, fila, contadores):
+    while True:
+        dados, origem = sock.recvfrom(65535) 
+        instante = time.perf_counter()
+        pacote = validar(dados)
+
+        if pacote is None:
+            contadores['invalidos'] += 1
+            continue
+
+        try:
+            fila.put_nowait((instante, pacote))
+        except queue.Full:
+            contadores['fila_cheia'] += 1

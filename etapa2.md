@@ -29,3 +29,11 @@ R: O pacote inválido é aquele que não é reconhecido pelo T_RX, quando o T_RX
 4. A fila cheia. O TR diz "se cheia, contar descarte" (tabela 3.4.1, passo d). A queue.Queue tem put() e put_nowait(). Qual dos dois a T_RX deve usar e por quê? Pense no que acontece com os pacotes seguintes se a T_RX ficar bloqueada.
 
 R: O T_RX deve usar o put_nowait() que insere o item se houver espaço ou lança queue.Full imediatamente se a fila estiver cheia, sem bloquear. Se a T_RX ficar bloqueada os pacotes seguintes que chegam seriam perdidos em silêncio, nem tendo a possibilidade de se contar o descarte.
+
+- O buffer de 1024 bytes: escreva o que acontece com um datagrama maior, no Linux (corta em silêncio, e o JSON fica quebrado) e no Windows (dá um OSError). No Windows, esse erro mataria a thread. O 1024 basta para o 99/1, mas qual é o tamanho seguro?
+
+R: Pesquisei e vi que os dois aceitam até 64KB
+
+- Monotonic ou perf_counter: veja a seção 3.6.
+
+R: De acordo com o documento, é utilizado o time.perf_counter()
