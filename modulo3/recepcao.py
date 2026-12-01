@@ -1,0 +1,48 @@
+import json
+
+CAMPOS_OBRIGATORIOS = {
+        "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]
+        # "MED_EVENTO"        : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
+        # "TRIP"              : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
+        # "ALARME_CEP"        : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
+        # "EST_CHAVE"         : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
+        # "RELATORIO_M4"      : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]
+    }
+
+def validar(dados):
+
+    # 1. bytes -> texto
+    try:
+        texto = dados.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+    # 2. texto -> JSON
+    try:
+        pacote = json.loads(texto)
+    except json.JSONDecodeError:
+        return None
+
+    # 3. é um dicionário?
+    if not isinstance(pacote, dict):
+        return None
+
+    # 4. tem "tipo"?
+    if 'tipo' not in pacote:
+        return None
+
+    # 5. tipo é uma string?
+    if not isinstance(pacote['tipo'], str):
+        return None 
+
+    # 6. o tipo é conhecido?
+    if pacote['tipo'] not in CAMPOS_OBRIGATORIOS:
+        return None
+    
+    # 7. os campos obrigatórios DESTE tipo estão todos presentes?
+    for campo in CAMPOS_OBRIGATORIOS[pacote['tipo']]:
+        if campo not in pacote:
+            return None
+
+    # 8. (opcional por enquanto) tipos dos valores — lembre do estado = ERRO
+    return pacote
