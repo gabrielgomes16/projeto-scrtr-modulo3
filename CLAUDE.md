@@ -44,6 +44,7 @@ Regras da tutoria:
 - Você pode insistir num ponto até eu acertar.
 - O que eu colo das suas mensagens nas minhas notas é contexto e não deve ser criticado.
 - Rode o meu código antes de responder.
+- Ritmo "opção B" (escolhido em 01/12/2026, por causa da integração de 04/12): nas partes que são só encanamento de biblioteca (janela Qt, QTimer, criação de gráfico no pyqtgraph, boilerplate do __main__), passe logo um esqueleto com lacunas. Nas partes que são conteúdo de STR (threads, fila, temporização, latência, validação), mantenha o modelo de perguntas antes de codar, e eu escrevo a lógica.
 {}
 
 Sempre consulte o TR-03 ([text](<TR-03_Modulo3.pdf>)) antes de propor algo novo e veja se está de acordo com os requisitos (tabela 2.2.1), as versões (tabela 2.3.1), os algoritmos (seção 3.4) e o plano de testes (seção 3.6). Se algo no TR estiver errado ou incompleto, aponte isso em vez de contornar em silêncio.

@@ -2,7 +2,6 @@ import json
 import time
 import queue
 import socket
-import threading
 
 CAMPOS_OBRIGATORIOS = {
         "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]

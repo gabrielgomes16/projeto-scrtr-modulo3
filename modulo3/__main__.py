@@ -1,8 +1,10 @@
 import queue
 import socket
 import threading
-import time
+import sys
+from PySide6.QtWidgets import QApplication
 from modulo3.recepcao import laco_rx
+from modulo3 import tela
 
 HOST ='0.0.0.0'          
 PORTA = 5002
@@ -19,20 +21,11 @@ def main():
     t_rx = threading.Thread(target=laco_rx, args=(sock, fila, contadores), daemon=True)
     t_rx.start()
 
-    # --- consumidor de TESTE: sai na etapa 3, quando a T_GUI entrar ---
-    while True:
-        time.sleep(1)
-        por_mu = {}
-        while True:
-            try:
-                item = fila.get_nowait() 
-            except queue.Empty: 
-                break
-            instante, pacote = item
-            por_mu[pacote["idMU"]] = por_mu.get(pacote["idMU"], 0) + 1
-        # esvaziar a fila: repetir get_nowait() até dar queue.Empty (aí, break)
-        # cada item é (instante, pacote): contar +1 em por_mu[pacote["idMU"]]
-        print(f"{por_mu} │ inválidos: {contadores['invalidos']} │ fila cheia: {contadores['fila_cheia']} │ na fila: {fila.qsize()}") 
+    app = QApplication(sys.argv)
+    janela = tela.JanelaPrincipal(fila, contadores)
+    janela.show()
+    sys.exit(app.exec())
+
 
 
 if __name__ == "__main__":
