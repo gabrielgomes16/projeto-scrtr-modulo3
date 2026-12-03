@@ -7,11 +7,10 @@ import pyqtgraph as pg
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QLabel
 
-import json
-
 PERIODO_TIQUE_MS = 100     # req. 5.1
 MAX_PONTOS = 60000         # sua resposta 2
 JANELA_S = 60              # req. 1.2 (10 a 600 s)
+PERIODO_LIMITE = 1
 
 class JanelaPrincipal(QMainWindow):
     def __init__(self, fila, contadores):
@@ -52,6 +51,8 @@ class JanelaPrincipal(QMainWindow):
         self.mus[id_mu] = {
             "grafico": grafico,
             "curvas": curvas,
+            "estado" : "DESCONHECIDA",
+            "instante_ultimo_pacote" : time.perf_counter(),
             "t": deque(maxlen=MAX_PONTOS),
             "a": deque(maxlen=MAX_PONTOS),
             "b": deque(maxlen=MAX_PONTOS),
@@ -69,7 +70,6 @@ class JanelaPrincipal(QMainWindow):
                 mu["grafico"].setXRange(max(0.0, t[-1] - JANELA_S), t[-1], padding=0)
 
     def tique(self):
-        # LACUNA 1: esvaziar a fila (o seu consumidor, sem sleep e sem while externo)
         while True:
             try:
                 item = self.fila.get_nowait() 
@@ -80,16 +80,28 @@ class JanelaPrincipal(QMainWindow):
             id_mu = pacote['idMU']
             if id_mu not in self.mus:
                 self.criar_mu(id_mu)
+            self.mus[id_mu]["instante_ultimo_pacote"] = instante
             self.mus[id_mu]["t"].append(instante - self.t0)
             self.mus[id_mu]["a"].append(pacote['rmsA'])
             self.mus[id_mu]["b"].append(pacote['rmsB'])
             self.mus[id_mu]["c"].append(pacote['rmsC'])
-            
 
-        #   para cada (instante, pacote):
-        #     LACUNA 2: a MU é nova? (resposta 3) → self.criar_mu(...)
-        #     LACUNA 3: acrescentar o ponto nas 4 séries da MU
-        #               (o "t" é o instante relativo a self.t0)
+            if self.mus[id_mu]["estado"] == 'DESCONHECIDA' or self.mus[id_mu]["estado"] == 'SEM COMUNICAÇÃO':
+                self.mus[id_mu]["estado"] = "NORMAL"
+                self.mus[id_mu]["grafico"].setTitle(id_mu)
+                for curva, cor in zip(self.mus[id_mu]["curvas"], ("r", "g", "b")):
+                    curva.setPen(cor)
+                
+            
+        for id_mu in self.mus:
+            calado = time.perf_counter() - self.mus[id_mu]["instante_ultimo_pacote"]
+            if calado > PERIODO_LIMITE and self.mus[id_mu]["estado"] == "NORMAL":
+                self.mus[id_mu]["estado"] = "SEM COMUNICAÇÃO"
+                self.mus[id_mu]["grafico"].setTitle(f"{id_mu} SEM COM.")
+                for curva in self.mus[id_mu]["curvas"]:
+                    curva.setPen('gray')
+                print(id_mu, calado)
+
+
         self.redesenhar()
         self.barra.setText(f"inválidos: {self.contadores['invalidos']} │ fila cheia: {self.contadores['fila_cheia']} │ na fila: {self.fila.qsize()}")
-        # LACUNA 4: self.barra.setText(...) com inválidos, fila cheia e na fila
