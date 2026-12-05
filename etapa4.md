@@ -28,3 +28,5 @@ Resultado esperado: você para uma MU no simulador, e a marcação aparece entre
  Precisa de um campo de estado, pois assim é possível alterar as informações do gráfico, deixando-o cinza e com o registro do alarme. O alarme seria acionado apenas quando ocorre mundança do valor da chave estado.
  No caso de DESCONHECIDA não precisa de campo, pois "a MU ainda não está em self.mus" já é esse estado.
  Os estados que não são tratados nessa etapa sõa o EM EVENTO e DESCONHECIDO, pois o que está sendo analisado é a questão de tempo calado dos MU que causa a mudança do estado, da cor do gráfico e do alarme.
+
+ 

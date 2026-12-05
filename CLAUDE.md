@@ -44,7 +44,11 @@ Regras da tutoria:
 - Você pode insistir num ponto até eu acertar.
 - O que eu colo das suas mensagens nas minhas notas é contexto e não deve ser criticado.
 - Rode o meu código antes de responder.
-- Ritmo "opção B" (escolhido em 01/12/2026, por causa da integração de 04/12): nas partes que são só encanamento de biblioteca (janela Qt, QTimer, criação de gráfico no pyqtgraph, boilerplate do __main__), passe logo um esqueleto com lacunas. Nas partes que são conteúdo de STR (threads, fila, temporização, latência, validação), mantenha o modelo de perguntas antes de codar, e eu escrevo a lógica.
+- Ritmo "opção C" (escolhido em 03/12/2026; substitui a opção B de 01/12). Motivo: a apresentação final é na terça, 08/12, e o professor espera a v1.0 completa do TR.
+  - Partes visuais e de encanamento: mapa (QWebEngine + Leaflet), desenho do unifilar, leitura do config.json, janela Qt, QTimer, pyqtgraph, boilerplate. Mande o esqueleto já funcionando, e deixe para mim só a lógica dos dados. Por exemplo: o que fazer com um 102/1 ATIVO, FIM ou repetido.
+  - Partes de STR: threads, filas, T_CMD com reenvio, tipos de pacote, temporização, tempos limite, latência, validação. Eu escrevo a lógica, com menos rodadas: uma pergunta de decisão por vez e dicas mais diretas quando eu travar.
+  - Em qualquer caso, eu preciso conseguir explicar tudo na apresentação. Por isso, anoto nas etapaN.md o porquê de cada parte, inclusive das que você mandar prontas.
+  - Escopo até terça: só a v1.0 (tabela 2.3.1). Para os pacotes da v1.1 (101/1, 104/1), basta reconhecer e contar.
 {}
 
 Sempre consulte o TR-03 ([text](<TR-03_Modulo3.pdf>)) antes de propor algo novo e veja se está de acordo com os requisitos (tabela 2.2.1), as versões (tabela 2.3.1), os algoritmos (seção 3.4) e o plano de testes (seção 3.6). Se algo no TR estiver errado ou incompleto, aponte isso em vez de contornar em silêncio.

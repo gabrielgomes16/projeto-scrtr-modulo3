@@ -31,6 +31,65 @@
 │ tempo       │                                    │             │
 └─────────────┴────────────────────────────────────┴─────────────┘
 
-1. Quais módulos vão estar na sexta? Principalmente: o Módulo 1 vai mandar MUs reais?
+1. Quais módulos vão estar na sábado? Principalmente: o Módulo 1 vai mandar MUs reais?
 2. Os formatos dos pacotes foram combinados com o grupo? Pelo menos o 99/1 com o Módulo 1. Confirme os nomes dos campos exatamente como na tabela 3.4.2 (idMU, sequencia, rmsA...). Uma letra diferente e a validar() descarta tudo.
 3. O Módulo 1 sabe para qual IP e porta mandar?
+
+Cronograma possível
+
+┌─────────┬────────────────────────────────────────────────────────────┬───────────┐
+│ Quando  │                           O quê                            │   Req.    │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│ qui     │ commit da etapa 4                                          │ —         │
+│ (hoje)  │                                                            │           │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│         │ etapa 5: reconhecer todos os tipos + diagnóstico;          │ 6.1, 7.1, │
+│ sex     │ config.json com as portas; simulador gera os outros tipos; │  7.3, 7.4 │
+│         │  ensaio de rede                                            │           │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│ sáb     │ mapa com os eventos 102/1, porque o Módulo 5 estará lá à   │ 4.2, 4.3  │
+│ manhã   │ tarde                                                      │           │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│ sáb     │ integração                                                 │ —         │
+│ tarde   │                                                            │           │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│         │ T_CMD: estado das chaves, comando com confirmação, reenvio │ 3.1 a     │
+│ dom     │  a cada 100 ms (até 3 vezes); simulador responde como o    │ 3.3, 6.2  │
+│         │ Módulo 6                                                   │           │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│ seg     │ teste com o Módulo 6 + unifilar lido do config.json        │ 2.1, 2.2  │
+├─────────┼────────────────────────────────────────────────────────────┼───────────┤
+│ seg     │ medições: latência ≤ 200 ms e carga de 10 MUs (T-07);      │ 5.2, 5.3  │
+│ noite   │ roteiro da apresentação                                    │           │
+└─────────┴────────────────────────────────────────────────────────────┴───────────┘
+
+Figura 2.4.2, máquina de estados -> código
+
+┌──────────────────┬───────────────────────────────────┬────────────────────────────┐
+│      Estado      │        Onde está no código        │          Situação          │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│                  │ __main__.py, main(): cria a fila, │ ◐ falta ler o config.json  │
+│ E1 Inicialização │  faz o bind, sobe a T_RX e a      │ e desenhar o unifilar e o  │
+│                  │ janela                            │ mapa                       │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│                  │                                   │ ✗ hoje, com a porta        │
+│ E2 Erro de rede  │ __main__.py:19, no bind           │ ocupada, o programa morre  │
+│                  │                                   │ com traceback              │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│                  │ o event loop (app.exec()) entre   │                            │
+│ E3 Aguarda       │ os tiques + a T_RX bloqueada no   │ ✔                          │
+│                  │ recvfrom                          │                            │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│ E4 Processa a    │ tela.py, tique(), o while         │ ✔ só para o 99/1           │
+│ fila             │                                   │                            │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│ E5 Verifica      │ tela.py, tique(), o for id_mu in  │ ✔ MU > 1 s; faltam chave > │
+│ tempos limite    │ self.mus                          │  3 s e Módulo 4 > 1,5 s    │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│ E6 Atualiza a    │ tela.py, redesenhar() + setText   │ ✔ só os gráficos           │
+│ tela             │ da barra                          │                            │
+├──────────────────┼───────────────────────────────────┼────────────────────────────┤
+│ E7 Comando de    │ T_CMD                             │ ✗ fica para domingo        │
+│ chave            │                                   │                            │
+└──────────────────┴───────────────────────────────────┴────────────────────────────┘
+
