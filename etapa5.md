@@ -36,4 +36,12 @@ Passo D: o diagnóstico (uma pergunta)
 
  Cada print é I/O, escrever no terminal, e o terminal pode ser lento. Se chegarem 1.280 pacotes/s com formato errado, a T_RX passa a maior parte do tempo imprimindo em vez de voltar ao recvfrom. O buffer do socket enche, e o sistema operacional descarta pacotes em silêncio, sem passar pelo seu contador de inválidos nem pelo de fila cheia. Por isso, é melhor utilizar a opção b.
 
- 
+┌──────────────────────────────┬───────────────────────────┬──────────────────────────────────────────────┬────────────┐
+│                              │           Onde            │                   Valores                    │   Quem     │
+│                              │                           │                                              │   define   │
+├──────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────┼────────────┤
+│ estado da MU, visto pelo     │ self.mus[id_mu]['estado'] │ DESCONHECIDA, NORMAL, SEM COMUNICAÇÃO (fig.  │ o seu      │
+│ Módulo 3                     │                           │ 2.4.3)                                       │ tique      │
+├──────────────────────────────┼───────────────────────────┼──────────────────────────────────────────────┼────────────┤
+│ estado que a MU informa      │ pacote['estado']          │ NORMAL ou ERRO (tab. 3.4.2)                  │ o Módulo 1 │
+└──────────────────────────────┴───────────────────────────┴──────────────────────────────────────────────┴────────────┘

@@ -85,9 +85,15 @@ class JanelaPrincipal(QMainWindow):
                     self.criar_mu(id_mu)
                 self.mus[id_mu]["instante_ultimo_pacote"] = instante
                 self.mus[id_mu]["t"].append(instante - self.t0)
-                self.mus[id_mu]["a"].append(pacote['rmsA'])
-                self.mus[id_mu]["b"].append(pacote['rmsB'])
-                self.mus[id_mu]["c"].append(pacote['rmsC'])
+
+                if pacote['estado'] == 'ERRO':
+                    self.mus[id_mu]["a"].append(float('nan'))
+                    self.mus[id_mu]["b"].append(float('nan'))
+                    self.mus[id_mu]["c"].append(float('nan'))
+                else:
+                    self.mus[id_mu]["a"].append(pacote['rmsA'])
+                    self.mus[id_mu]["b"].append(pacote['rmsB'])
+                    self.mus[id_mu]["c"].append(pacote['rmsC'])
 
                 if self.mus[id_mu]["estado"] == 'DESCONHECIDA' or self.mus[id_mu]["estado"] == 'SEM COMUNICAÇÃO':
                     self.mus[id_mu]["estado"] = "NORMAL"
