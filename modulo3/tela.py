@@ -1,7 +1,7 @@
 import queue
 import time
 from collections import deque
-
+from collections import Counter
 import numpy as np
 import pyqtgraph as pg
 from PySide6.QtCore import QTimer
@@ -22,6 +22,8 @@ class JanelaPrincipal(QMainWindow):
         self.contadores = contadores
         self.t0 = time.perf_counter()   # origem do eixo de tempo
         self.mus = {}                   # idMU -> tudo da MU (sua resposta 3)
+        self.contagem_tipos = Counter()
+        self.num_invalidos = 0
 
         # layout: barra de texto em cima, gráficos embaixo
         central = QWidget()
@@ -77,20 +79,23 @@ class JanelaPrincipal(QMainWindow):
                 break
             instante, pacote = item
 
-            id_mu = pacote['idMU']
-            if id_mu not in self.mus:
-                self.criar_mu(id_mu)
-            self.mus[id_mu]["instante_ultimo_pacote"] = instante
-            self.mus[id_mu]["t"].append(instante - self.t0)
-            self.mus[id_mu]["a"].append(pacote['rmsA'])
-            self.mus[id_mu]["b"].append(pacote['rmsB'])
-            self.mus[id_mu]["c"].append(pacote['rmsC'])
+            if pacote['tipo'] == 'MED_PERIODICA':
+                id_mu = pacote['idMU']
+                if id_mu not in self.mus:
+                    self.criar_mu(id_mu)
+                self.mus[id_mu]["instante_ultimo_pacote"] = instante
+                self.mus[id_mu]["t"].append(instante - self.t0)
+                self.mus[id_mu]["a"].append(pacote['rmsA'])
+                self.mus[id_mu]["b"].append(pacote['rmsB'])
+                self.mus[id_mu]["c"].append(pacote['rmsC'])
 
-            if self.mus[id_mu]["estado"] == 'DESCONHECIDA' or self.mus[id_mu]["estado"] == 'SEM COMUNICAÇÃO':
-                self.mus[id_mu]["estado"] = "NORMAL"
-                self.mus[id_mu]["grafico"].setTitle(id_mu)
-                for curva, cor in zip(self.mus[id_mu]["curvas"], ("r", "g", "b")):
-                    curva.setPen(cor)
+                if self.mus[id_mu]["estado"] == 'DESCONHECIDA' or self.mus[id_mu]["estado"] == 'SEM COMUNICAÇÃO':
+                    self.mus[id_mu]["estado"] = "NORMAL"
+                    self.mus[id_mu]["grafico"].setTitle(id_mu)
+                    for curva, cor in zip(self.mus[id_mu]["curvas"], ("r", "g", "b")):
+                        curva.setPen(cor)
+            else:
+                self.contagem_tipos[pacote['tipo']] += 1
                 
             
         for id_mu in self.mus:
@@ -102,6 +107,9 @@ class JanelaPrincipal(QMainWindow):
                     curva.setPen('gray')
                 print(id_mu, calado)
 
+        if self.contadores['invalidos'] != self.num_invalidos:
+            print("mudou para", self.contadores['ultimo_recusado'])
+            self.num_invalidos = self.contadores['invalidos']
 
         self.redesenhar()
-        self.barra.setText(f"inválidos: {self.contadores['invalidos']} │ fila cheia: {self.contadores['fila_cheia']} │ na fila: {self.fila.qsize()}")
+        self.barra.setText(f"inválidos: {self.contadores['invalidos']} │ fila cheia: {self.contadores['fila_cheia']} │ na fila: {self.fila.qsize()} | contagem por tipo: {self.contagem_tipos}")

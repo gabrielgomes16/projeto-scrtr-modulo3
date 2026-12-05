@@ -13,7 +13,7 @@ TAM_FILA = 10000
 
 def main():
     fila = queue.Queue(maxsize=TAM_FILA)
-    contadores = {"invalidos": 0, "fila_cheia": 0}
+    contadores = {"invalidos": 0, "fila_cheia": 0, "ultimo_recusado" : None}
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind((HOST, PORTA))      # se a porta estiver ocupada, o erro aparece AQUI (E1 → E2)

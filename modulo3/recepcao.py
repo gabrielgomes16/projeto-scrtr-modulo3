@@ -4,12 +4,12 @@ import queue
 import socket
 
 CAMPOS_OBRIGATORIOS = {
-        "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]
+        "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
         # "MED_EVENTO"        : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
-        # "TRIP"              : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
-        # "ALARME_CEP"        : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
-        # "EST_CHAVE"         : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
-        # "RELATORIO_M4"      : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"]
+        "TRIP"              : ["idEvento", "idMU", "idChave", "funcao", "fases", "corrente", "estado"],                # Módulo 2
+        "ALARME_CEP"        : ["idAlarme", "codigoEvento", "latitude", "longitude", "qtdUnidades", "estado"],          # Módulo 5
+        "EST_CHAVE"         : ["idChave", "estado", "idRequisicao", "timestampMs"],                                    # Módulo 6
+        "RELATORIO_M4"      : ["sequencia", "timestampMs", "qtdCondicoes", "condicoesAtendidas"]                       # Módulo 4
     }
 
 def validar(dados):
@@ -58,6 +58,7 @@ def laco_rx(sock, fila, contadores):
 
         if pacote is None:
             contadores['invalidos'] += 1
+            contadores['ultimo_recusado'] = (origem, dados[:120])
             continue
 
         try:
