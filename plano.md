@@ -97,3 +97,20 @@ Figura 2.4.2, máquina de estados -> código
 
 Meu ip: 192.168.100.9 172.17.0.1 2804:1e68:c211:d4af:f8d9:6c5c:dfd9:627c 2804:1e68:c211:d4af:a7dc:cfe8:df7:45c0 
 
+
+
+VER SÁBADO À TARDE
+
+┌──────────────────────────────┬──────────────────────────────────────────────────────────────────────┐
+│             Ver              │                              Significa                               │
+├──────────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ gráfico novo aparece         │ o 99/1 do Módulo 1 chegou e foi entendido                            │
+├──────────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ contagem por tipo sobe       │ os Módulos 2, 4 e 5 chegaram e foram reconhecidos                    │
+├──────────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ inválidos sobe + print no    │ chegou algo com formato diferente: leia o print e compare com a      │
+│ terminal                     │ CAMPOS_OBRIGATORIOS                                                  │
+├──────────────────────────────┼──────────────────────────────────────────────────────────────────────┤
+│ nada muda                    │ o pacote nem chegou: confira IP, porta e sub-rede do lado de quem    │
+│                              │ envia                                                                │
+└──────────────────────────────┴──────────────────────────────────────────────────────────────────────┘

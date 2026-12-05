@@ -7,7 +7,7 @@ from modulo3.recepcao import laco_rx
 from modulo3 import tela
 
 HOST ='0.0.0.0'          
-PORTA = 5002
+PORTA = 8080
 TAM_FILA = 10000      
 
 

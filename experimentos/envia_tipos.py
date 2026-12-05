@@ -5,7 +5,7 @@ Uso (da raiz do projeto, com o python -m modulo3 rodando):
     python -m experimentos.envia_tipos 192.168.0.5  # manda para outro PC
 
 Ferramenta de teste da etapa 5 (req. 6.1 e 7.1). Os formatos seguem as
-tabelas 3.4.2 e 3.4.5 a 3.4.9 do TR-03, que são propostas a combinar com o grupo.
+tabelas 3.4.2, 3.4.5, 3.4.8 e 3.4.9 do TR-03 e o formato do Módulo 2 combinado em 05/12.
 """
 import json
 import socket
@@ -13,7 +13,7 @@ import sys
 import time
 
 HOST = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
-PORTA = 5002
+PORTA = 8080    # combinada com o grupo em 05/12 (o TR dizia 5002)
 
 agora_ms = int(time.time() * 1000)
 
@@ -21,9 +21,9 @@ VALIDOS = [
     # 99/1, tabela 3.4.2 (uma MU nova, para ver o gráfico aparecer)
     {"tipo": "MED_PERIODICA", "idMU": "MU-09", "sequencia": 1, "estado": "NORMAL",
      "rmsA": 4.0, "rmsB": 4.0, "rmsC": 4.0},
-    # 101/1, tabela 3.4.7 (Módulo 2)
-    {"tipo": "TRIP", "idEvento": 1, "idMU": "MU-03", "idChave": "CH-03", "funcao": "50",
-     "fases": ["A"], "corrente": 812.5, "estado": "INICIO"},
+    # 101/1 no formato combinado com o Módulo 2 em 05/12 (substitui a tabela 3.4.7)
+    {"tipo": "protection_event", "mcu_id": 3, "ts": agora_ms, "function": 50, "event": "start",
+     "trip": True, "result50": 1, "result51": 0, "current": 812.5, "seq": 1},
     # 102/1, tabela 3.4.8 (Módulo 5)
     {"tipo": "ALARME_CEP", "idAlarme": 7, "codigoEvento": "QUEDA_ENERGIA",
      "latitude": -18.9186, "longitude": -48.2772, "raioM": 300, "qtdUnidades": 1250,

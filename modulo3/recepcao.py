@@ -6,7 +6,7 @@ import socket
 CAMPOS_OBRIGATORIOS = {
         "MED_PERIODICA"     : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
         # "MED_EVENTO"        : ["idMU", "sequencia", "estado", "rmsA", "rmsB", "rmsC"],
-        "TRIP"              : ["idEvento", "idMU", "idChave", "funcao", "fases", "corrente", "estado"],                # Módulo 2
+        "protection_event"  : ["mcu_id", "ts", "function","event", "trip", "result50","result51", "current", "seq"],                # Módulo 2
         "ALARME_CEP"        : ["idAlarme", "codigoEvento", "latitude", "longitude", "qtdUnidades", "estado"],          # Módulo 5
         "EST_CHAVE"         : ["idChave", "estado", "idRequisicao", "timestampMs"],                                    # Módulo 6
         "RELATORIO_M4"      : ["sequencia", "timestampMs", "qtdCondicoes", "condicoesAtendidas"]                       # Módulo 4
