@@ -1,0 +1,21 @@
+{
+  "rede": {
+    "host": "0.0.0.0",
+    "porta_rx": 8080,
+    "ip_m6": "192.168.0.55",
+    "porta_cmd": 8080
+  },
+  "mapa": {
+    "centro": [-18.9135, -48.2682],
+    "zoom": 11
+  },
+  "circuito": {
+    "fonte": "SE-01",
+    "barramento": "BARRA 13,8 kV",
+    "alimentadores": [
+      {"nome": "AL-01", "mu": "MU-01", "chave": "CH-01"},
+      {"nome": "AL-02", "mu": "MU-02", "chave": null},
+      {"nome": "AL-03", "mu": "MU-03", "chave": null}
+    ]
+  }
+}
